@@ -1,15 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import type { Config } from "@/lib/types";
 import Invitation from "./Invitation";
 
-/** Nama tamu diambil dari link, mis. /?to=Budi%20Santoso */
-export default function Home({ config }: { config: Config }) {
-  const [guest, setGuest] = useState<string | undefined>();
+/** Nama dan kode tamu sudah diperiksa server (lihat app/page.tsx). Di sini hanya mencatat bahwa undangan dibuka. */
+export default function Home({ config, guest, code }: { config: Config; guest?: string; code?: string }) {
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("to");
-    if (q) setGuest(q.trim().slice(0, 60));
-  }, []);
-  return <Invitation config={config} guest={guest} />;
+    if (!code) return;
+    try {
+      const k = "inv-seen-" + code;
+      if (sessionStorage.getItem(k)) return;
+      sessionStorage.setItem(k, "1");
+    } catch {
+      /* tanpa sessionStorage: tetap kirim */
+    }
+    void fetch("/api/guest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code }), keepalive: true }).catch(() => {});
+  }, [code]);
+  return <Invitation config={config} guest={guest} code={code} />;
 }

@@ -190,7 +190,7 @@ export function CopyBtn({ text, label = "Copy", className = "btn ghost sm" }: { 
  * Konfirmasi kehadiran disimpan lewat /api/rsvp (bila penyimpanan terhubung) sehingga muncul di dashboard.
  * Bila penyimpanan belum ada, formulir jatuh kembali ke pesan WhatsApp.
  */
-export function RsvpForm({ c, preview, guest }: { c: Config; preview: boolean; guest?: string }) {
+export function RsvpForm({ c, preview, code }: { c: Config; preview: boolean; code?: string }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const [name, setName] = useState("");
   const [att, setAtt] = useState<"Hadir" | "Berhalangan hadir">("Hadir");
@@ -219,7 +219,7 @@ export function RsvpForm({ c, preview, guest }: { c: Config; preview: boolean; g
       const r = await fetch("/api/rsvp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, attend: att, count: n, message: msg, guest: guest || "", site: trap }),
+        body: JSON.stringify({ name, attend: att, count: n, message: msg, code: code || "", site: trap }),
       });
       if (r.ok) {
         setSt("done");

@@ -1464,7 +1464,7 @@ label.f {
 }
 .gr {
   display: grid;
-  grid-template-columns: minmax(80px, 0.8fr) minmax(0, 1.6fr) auto auto;
+  grid-template-columns: minmax(80px, 0.8fr) minmax(0, 1.6fr) auto auto auto;
   gap: 8px;
   align-items: center;
   padding: 8px 10px;
@@ -1474,6 +1474,12 @@ label.f {
 .gr b {
   font-weight: 600;
   overflow-wrap: anywhere;
+}
+.gr .gs {
+  display: block;
+  margin-top: 2px;
+  font: 400 11.5px var(--f-ui);
+  color: var(--mute);
 }
 .gr input {
   width: 100%;
@@ -1747,4 +1753,48 @@ label.f {
 }
 .gate .gbox code {
   font-size: 13px;
+}
+
+/* Halaman Not Found / pesan */
+.gate {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--ivory);
+  text-align: center;
+  background: radial-gradient(120% 90% at 50% 0%, #2b3f87 0%, #16234f 55%, #0f1a3d 100%);
+}
+.gate-in {
+  max-width: 420px;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 40px 28px;
+  border: 1px solid rgba(236, 212, 154, 0.45);
+  outline: 1px solid rgba(236, 212, 154, 0.2);
+  outline-offset: 6px;
+}
+.gate svg {
+  color: var(--gold-l);
+}
+.gate-code {
+  font-family: var(--f-disp);
+  letter-spacing: 0.4em;
+  font-size: 14px;
+  color: var(--gold-l);
+  margin-right: -0.4em;
+}
+.gate h1 {
+  color: var(--ivory);
+  font-family: var(--f-disp);
+  font-weight: 500;
+  font-size: 26px;
+  letter-spacing: 0.08em;
+}
+.gate p:last-child {
+  font-family: var(--f-body);
+  font-size: 19px;
+  line-height: 1.5;
+  color: #dbe4f6;
 }

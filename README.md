@@ -73,7 +73,11 @@ Di dashboard, tab Mempelai & foto, ketiga gambar pertama bisa diganti. Gambar sa
 
 ## Membagikan ke tamu
 
-Di dashboard, tab Tamu & bagikan: tulis nama tamu satu per baris. Setiap tamu mendapat link seperti `https://situs-anda.vercel.app/?to=Budi%20Santoso`, dan nama itu tampil di sampul. Tersedia tombol Salin dan WhatsApp.
+Di dashboard, tab Tamu & bagikan: tulis nama tamu satu per baris lalu klik Tambah tamu. Daftar tamu disimpan di Upstash, jadi tidak hilang saat halaman dimuat ulang. Setiap tamu mendapat link pribadi dengan kode acak, misalnya `https://situs-anda.vercel.app/?to=k7m2xq9p4d`. Nama tamu tampil di sampul, dan konfirmasinya tercatat atas namanya. Tersedia tombol Salin, WhatsApp, dan Hapus.
+
+**Hanya tamu terdaftar yang bisa membuka undangan.** Alamat situs tanpa kode, atau dengan kode yang tidak terdaftar (termasuk `?to=Nama`), menampilkan halaman Not Found, dan isi undangan tidak dikirim ke browser. Menghapus tamu langsung mematikan linknya. Dashboard juga menunjukkan siapa yang sudah membuka dan siapa yang sudah konfirmasi. Mengirim konfirmasi juga butuh kode tamu yang valid.
+
+Catatan: pratinjau link (WhatsApp, dll.) hanya muncul untuk link berkode, karena alamat tanpa kode mengembalikan 404. Tanpa penyimpanan Upstash, di komputer sendiri (`npm run dev`) undangan tetap terbuka untuk dicoba dan nama diambil dari `?to=Nama`. Di situs yang sudah di-deploy, tanpa penyimpanan undangan tidak ditampilkan.
 
 ## Pengaturan lain
 
@@ -82,7 +86,7 @@ Di dashboard, tab Tamu & bagikan: tulis nama tamu satu per baris. Setiap tamu me
 - **Halaman terkunci di sampul.** Sebelum tombol Open Invitation ditekan, hanya sampul yang ada di halaman, jadi tamu tidak bisa menggulir tanpa musik. Tombolnya berdenyut pelan sebagai ajakan untuk menekan.
 - **Auto scroll.** Setelah Open Invitation ditekan, halaman bergeser pelan dari bagian ke bagian dan berhenti sejenak di tiap bagian agar terbaca. Setiap geseran dimulai tepat pada ketukan pertama sebuah bar, memakai waktu lagu sebagai jam, jadi bila lagu dijeda, gulir ikut berhenti. Sentuhan, roda mouse, atau tombol keyboard dari tamu menghentikannya, dan auto scroll berhenti di bagian RSVP. Untuk lagu sendiri, isi `settings.bpm` (tempo, ketukan per menit) di dashboard supaya geserannya pas dengan ketukan. Piano bawaan sudah pas. Auto scroll tidak berjalan bila perangkat tamu meminta gerak dikurangi.
 - **Bahasa.** Seluruh undangan berbahasa Inggris. Dashboard tetap berbahasa Indonesia. Nilai kehadiran di data konfirmasi tetap "Hadir" dan "Berhalangan hadir" agar cocok dengan data lama.
-- **Pratinjau link.** `og.jpg` adalah gambar kecil yang muncul saat link dibagikan. WhatsApp menyimpan pratinjau tiap link beberapa hari. Bila gambar belum muncul, tambahkan `?v=2` di ujung link (atau pakai link tamu `?to=Nama`) agar dianggap link baru.
+- **Pratinjau link.** `og.jpg` adalah gambar kecil yang muncul saat link dibagikan. WhatsApp menyimpan pratinjau tiap link beberapa hari. Bila gambar belum muncul, tambahkan `?v=2` di ujung link (link tamu berkode sudah dianggap link baru) agar dianggap link baru.
 - **Domain sendiri.** Tambahkan di Vercel, Settings, Domains.
 - **Link WhatsApp konfirmasi.** Isi nomor di tab Hadiah & RSVP, format `6281234567890`.
 

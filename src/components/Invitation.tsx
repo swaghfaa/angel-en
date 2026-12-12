@@ -10,6 +10,8 @@ import { PreviewCtx, ScrollCtx } from "./ui";
 type Props = {
   config: Config;
   guest?: string;
+  /** Kode tamu dari link; ikut dikirim bersama konfirmasi kehadiran. */
+  code?: string;
   /** Pratinjau di dashboard: digulir di dalam bingkai ponsel, tanpa musik. */
   preview?: boolean;
   /** Pada pratinjau, bagian yang ditampilkan dikendalikan dari luar. */
@@ -19,7 +21,7 @@ type Props = {
 /** Lama diam di tiap bagian (detik) saat auto scroll. Bagian yang tidak tercantum dilewati; "rsvp" menjadi titik akhir. */
 const HOLD: Record<string, number> = { pembuka: 10, ayat: 9, mempelai: 8, hitung: 6, acara: 11, cerita: 8 };
 
-export default function Invitation({ config, guest, preview = false, index }: Props) {
+export default function Invitation({ config, guest, code, preview = false, index }: Props) {
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(preview);
   // Sebelum tombol Open Invitation ditekan, hanya sampul yang ada di halaman, jadi tamu tidak bisa menggulir tanpa musik.
@@ -201,7 +203,7 @@ export default function Invitation({ config, guest, preview = false, index }: Pr
     return () => ro.disconnect();
   }, []);
 
-  const sections = useMemo(() => buildSections(config, { guest, preview, open }), [config, guest, preview, open]);
+  const sections = useMemo(() => buildSections(config, { guest, code, preview, open }), [config, guest, code, preview, open]);
 
   const body = (
     <div className={"lp" + (preview ? " pv" : "")} ref={scroller}>

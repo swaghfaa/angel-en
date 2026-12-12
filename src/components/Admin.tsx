@@ -42,7 +42,6 @@ function withp(o: Config, p: string, v: unknown): Config {
   t[last] = v;
   return n;
 }
-const slug = (s: string) => s.trim();
 
 function downloadBlob(name: string, blob: Blob) {
   const a = document.createElement("a");
@@ -278,6 +277,169 @@ function RsvpList({ onAuthLost }: { onAuthLost: () => void }) {
   );
 }
 
+type GuestRow = { code: string; name: string; at: number; seen: number; rsvp: { attend: string; count: number } | null };
+
+/** Daftar tamu. Disimpan di server (Upstash); tiap tamu punya kode acak di link, jadi link tidak bisa ditebak. */
+function GuestPanel({ base, setBase, shareMsg, setShareMsg, onAuthLost }: { base: string; setBase: (v: string) => void; shareMsg: string; setShareMsg: (v: string) => void; onAuthLost: () => void }) {
+  const [items, setItems] = useState<GuestRow[]>([]);
+  const [state, setState] = useState<"load" | "ok" | "off" | "err">("load");
+  const [msg, setMsg] = useState("");
+  const [names, setNames] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [info, setInfo] = useState("");
+  const [q, setQ] = useState("");
+  const [sure, setSure] = useState("");
+
+  const load = async () => {
+    setState("load");
+    try {
+      const r = await fetch("/api/admin/guests", { cache: "no-store" });
+      if (r.status === 401) return onAuthLost();
+      const j = (await r.json()) as { configured?: boolean; items?: GuestRow[]; error?: string };
+      if (j.configured === false) return setState("off");
+      if (!r.ok) {
+        setMsg(j.error || "Gagal memuat.");
+        return setState("err");
+      }
+      setItems(j.items || []);
+      setState("ok");
+    } catch {
+      setMsg("Koneksi bermasalah.");
+      setState("err");
+    }
+  };
+  useEffect(() => {
+    void load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const add = async () => {
+    const list = names.split("\n").map((x) => x.trim()).filter(Boolean);
+    if (!list.length || busy) return;
+    setBusy(true);
+    setInfo("");
+    try {
+      const r = await fetch("/api/admin/guests", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ names: list }) });
+      if (r.status === 401) return onAuthLost();
+      const j = (await r.json()) as { added?: number; skipped?: number; error?: string };
+      if (!r.ok) setInfo(j.error || "Gagal menyimpan.");
+      else {
+        setInfo(`${j.added || 0} tamu ditambahkan${j.skipped ? `, ${j.skipped} dilewati karena namanya sudah ada` : ""}.`);
+        setNames("");
+        await load();
+      }
+    } catch {
+      setInfo("Koneksi bermasalah.");
+    }
+    setBusy(false);
+  };
+
+  const remove = async (code: string) => {
+    const r = await fetch(`/api/admin/guests?code=${encodeURIComponent(code)}`, { method: "DELETE" });
+    if (r.status === 401) return onAuthLost();
+    if (r.ok) setItems((a) => a.filter((x) => x.code !== code));
+    setSure("");
+  };
+
+  const linkFor = (g: GuestRow) => `${base.replace(/\/$/, "")}/?to=${g.code}`;
+  const msgFor = (g: GuestRow) => shareMsg.split("{nama}").join(g.name).split("{link}").join(linkFor(g));
+  const f = q.trim().toLowerCase();
+  const shown = f ? items.filter((x) => x.name.toLowerCase().includes(f)) : items;
+  const opened = items.filter((x) => x.seen).length;
+  const replied = items.filter((x) => x.rsvp).length;
+
+  if (state === "off")
+    return (
+      <Grp title="Penyimpanan belum terhubung" sub="Daftar tamu disimpan di Upstash Redis supaya tidak hilang dan supaya hanya tamu terdaftar yang bisa membuka undangan.">
+        <ol className="note2" style={{ paddingLeft: 18, display: "grid", gap: 6 }}>
+          <li>Buka proyek di Vercel, tab Storage, lalu Create Database dan pilih Upstash for Redis (paket gratis cukup).</li>
+          <li>Hubungkan ke proyek ini, lalu Redeploy dan muat ulang halaman ini.</li>
+        </ol>
+        <p className="note2" style={{ marginTop: 10 }}>Di komputer sendiri (npm run dev) tanpa penyimpanan, undangan terbuka untuk semua dan nama diambil dari ?to=Nama, hanya untuk mencoba.</p>
+      </Grp>
+    );
+
+  return (
+    <>
+      <Grp title="Bagikan ke tamu" slide={0}>
+        <ol className="steps">
+          <li>Tulis nama tamu, satu per baris, lalu klik Tambah tamu. Daftarnya tersimpan di server.</li>
+          <li>Setiap tamu mendapat link pribadi. Namanya tampil di sampul, dan konfirmasinya tercatat atas namanya.</li>
+          <li>Link tanpa kode, atau dengan kode yang tidak terdaftar, menampilkan Not Found. Menghapus tamu langsung mematikan linknya.</li>
+        </ol>
+      </Grp>
+      <Grp title="Tambah tamu">
+        <div className="fg">
+          <F label="Alamat situs" type="url" wide value={base} onChange={setBase} hint="Terisi otomatis dari alamat halaman ini. Ganti bila memakai domain sendiri." />
+          <F label="Nama tamu (satu per baris)" rows={5} wide value={names} onChange={setNames} />
+          <F label="Pesan pengantar" rows={6} wide value={shareMsg} onChange={setShareMsg} hint="{nama} dan {link} diganti otomatis. Pesan ini ikut tersimpan lewat Terbitkan ke GitHub." />
+        </div>
+        <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", marginTop: 12 }}>
+          <button type="button" className="abtn dk" onClick={add} disabled={busy || !names.trim()}>
+            {busy ? "Menyimpan…" : "Tambah tamu"}
+          </button>
+          {info && <span className="note2">{info}</span>}
+        </div>
+      </Grp>
+      <Grp title="Daftar tamu" slide={0}>
+        <div className="rsum">
+          <div>
+            <b>{items.length}</b>
+            <span>Tamu</span>
+          </div>
+          <div>
+            <b>{opened}</b>
+            <span>Sudah membuka</span>
+          </div>
+          <div>
+            <b>{replied}</b>
+            <span>Sudah konfirmasi</span>
+          </div>
+        </div>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", margin: "14px 0" }}>
+          <input className="rq" type="search" aria-label="Cari tamu" placeholder="Cari nama tamu" value={q} onChange={(e) => setQ(e.target.value)} />
+          <button type="button" className="abtn dk" onClick={load} disabled={state === "load"}>
+            {state === "load" ? "Memuat…" : "Muat ulang"}
+          </button>
+        </div>
+        {state === "err" && <p style={{ color: "#9b2c1f" }}>{msg}</p>}
+        {state === "ok" && items.length === 0 && <p className="note2">Belum ada tamu. Tambahkan nama di atas.</p>}
+        <div className="glist">
+          {shown.map((g) => (
+            <div className="gr" key={g.code}>
+              <b>
+                {g.name}
+                <small className="gs">
+                  {g.rsvp ? (g.rsvp.attend === "Hadir" ? `Konfirmasi: hadir, ${g.rsvp.count} orang` : "Konfirmasi: berhalangan") : g.seen ? "Sudah membuka" : "Belum membuka"}
+                </small>
+              </b>
+              <input readOnly value={linkFor(g)} aria-label={`Link untuk ${g.name}`} />
+              <CopyBtn text={linkFor(g)} className="abtn dk" />
+              <a className="abtn dk" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${encodeURIComponent(msgFor(g))}`}>
+                WhatsApp
+              </a>
+              {sure === g.code ? (
+                <span style={{ display: "inline-flex", gap: 6 }}>
+                  <button type="button" className="abtn dk" onClick={() => remove(g.code)}>
+                    Ya, hapus
+                  </button>
+                  <button type="button" className="abtn dk" onClick={() => setSure("")}>
+                    Batal
+                  </button>
+                </span>
+              ) : (
+                <button type="button" className="abtn dk" onClick={() => setSure(g.code)}>
+                  Hapus
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      </Grp>
+    </>
+  );
+}
+
 export default function Admin({ initial, mode, onLogout }: { initial: Config; mode?: string; onLogout: () => void }) {
   const [draft, setDraft] = useState<Config>(initial);
   const [tab, setTab] = useState<Tab>("mempelai");
@@ -290,7 +452,6 @@ export default function Admin({ initial, mode, onLogout }: { initial: Config; mo
   const [log, setLog] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
-  const [guests, setGuests] = useState("");
   const loaded = useRef(false);
 
   useEffect(() => {
@@ -401,13 +562,6 @@ export default function Admin({ initial, mode, onLogout }: { initial: Config; mo
     }
     setBusy(false);
   };
-
-  const names = guests
-    .split("\n")
-    .map(slug)
-    .filter(Boolean);
-  const linkFor = (n: string) => `${base.replace(/\/$/, "")}/?to=${encodeURIComponent(n)}`;
-  const msgFor = (n: string) => draft.shareMsg.split("{nama}").join(n).split("{link}").join(linkFor(n));
 
   const TabBody = () => {
     switch (tab) {
@@ -556,37 +710,7 @@ export default function Admin({ initial, mode, onLogout }: { initial: Config; mo
       case "konfirmasi":
         return <RsvpList onAuthLost={onLogout} />;
       case "tamu":
-        return (
-          <>
-            <Grp title="Bagikan ke tamu" slide={0}>
-              <ol className="steps">
-                <li>Pastikan alamat situs di bawah sudah benar.</li>
-                <li>Tulis nama tamu, satu per baris. Setiap tamu mendapat link sendiri dan namanya tampil di sampul.</li>
-                <li>Salin link atau kirim langsung lewat WhatsApp.</li>
-              </ol>
-            </Grp>
-            <Grp title="Daftar tamu">
-              <div className="fg">
-                <F label="Alamat situs" type="url" wide value={base} onChange={setBase} hint="Terisi otomatis dari alamat halaman ini. Ganti bila memakai domain sendiri." />
-                <F label="Nama tamu (satu per baris)" rows={6} wide value={guests} onChange={setGuests} />
-                <F label="Pesan pengantar" rows={6} wide value={draft.shareMsg} onChange={(x) => set("shareMsg", x)} hint="{nama} dan {link} diganti otomatis." />
-              </div>
-              <div className="glist">
-                {names.length === 0 && <p className="note2">Belum ada tamu.</p>}
-                {names.map((n, i) => (
-                  <div className="gr" key={i + n}>
-                    <b>{n}</b>
-                    <input readOnly value={linkFor(n)} aria-label={`Link untuk ${n}`} />
-                    <CopyBtn text={linkFor(n)} className="abtn dk" />
-                    <a className="abtn dk" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${encodeURIComponent(msgFor(n))}`}>
-                      WhatsApp
-                    </a>
-                  </div>
-                ))}
-              </div>
-            </Grp>
-          </>
-        );
+        return <GuestPanel base={base} setBase={setBase} shareMsg={draft.shareMsg} setShareMsg={(x) => set("shareMsg", x)} onAuthLost={onLogout} />;
       case "terbit":
         return (
           <>

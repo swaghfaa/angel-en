@@ -6,7 +6,7 @@ import { calendarUrl, dparts, isHttps } from "@/lib/format";
 import { Calendar, Countdown, CopyBtn, CoverArt, Crown, Lines, Rv, RsvpForm, Sil, Stars } from "./ui";
 
 export type Section = { key: string; cls: string; node: ReactNode };
-export type Ctx = { guest?: string; preview: boolean; open: () => void };
+export type Ctx = { guest?: string; code?: string; preview: boolean; open: () => void };
 
 /** "10:00 AM – 12:00 PM WIB" menjadi ["10:00 AM", "until 12:00 PM WIB"]. */
 function span(t: string): [string, string] {
@@ -253,7 +253,7 @@ export function buildSections(c: Config, x: Ctx): Section[] {
           <h2>Will You Join Us?</h2>
         </Rv>
         <Rv i={2} className="full">
-          <RsvpForm c={c} preview={x.preview} guest={x.guest} />
+          <RsvpForm c={c} preview={x.preview} code={x.code} />
         </Rv>
       </div>
     ),

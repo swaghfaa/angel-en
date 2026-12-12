@@ -8,6 +8,8 @@ export type Rsvp = {
   at: number;
   name: string;
   guest: string;
+  /** Kode tamu dari link undangan (kosong untuk data lama). */
+  code?: string;
   attend: "Hadir" | "Berhalangan hadir";
   count: number;
   message: string;
@@ -60,4 +62,62 @@ export async function hit(key: string, limit: number, secs: number): Promise<boo
   const n = await cmd<number>("INCR", k);
   if (n === 1) await cmd("EXPIRE", k, secs);
   return n <= limit;
+}
+
+/* ---------- Daftar tamu ----------
+ * Setiap tamu punya kode acak. Link undangan memakai kode itu (?to=kode), bukan nama,
+ * jadi link tidak bisa ditebak dan nama yang tidak terdaftar tidak membuka undangan. */
+export type Guest = { code: string; name: string; at: number };
+
+const GKEY = "inv:guests";
+const SKEY = "inv:seen";
+export const MAX_GUESTS = 1000;
+
+export async function getGuest(code: string): Promise<Guest | null> {
+  const s = await cmd<string | null>("HGET", GKEY, code);
+  if (!s) return null;
+  try {
+    return JSON.parse(s) as Guest;
+  } catch {
+    return null;
+  }
+}
+
+export async function listGuests(): Promise<Guest[]> {
+  const flat = (await cmd<string[]>("HVALS", GKEY)) || [];
+  const out: Guest[] = [];
+  for (const s of flat) {
+    try {
+      out.push(JSON.parse(s) as Guest);
+    } catch {
+      /* lewati data rusak */
+    }
+  }
+  return out.sort((a, b) => a.at - b.at);
+}
+
+export async function addGuests(list: Guest[]) {
+  if (!list.length) return;
+  const n = await cmd<number>("HLEN", GKEY);
+  if (n + list.length > MAX_GUESTS) throw new Error("full");
+  const args: string[] = [];
+  for (const g of list) args.push(g.code, JSON.stringify(g));
+  await cmd("HSET", GKEY, ...args);
+}
+
+export async function removeGuest(code: string) {
+  await cmd("HDEL", GKEY, code);
+  await cmd("HDEL", SKEY, code);
+}
+
+/** Catat kapan undangan pertama kali dibuka (hanya yang pertama yang disimpan). */
+export async function markSeen(code: string) {
+  await cmd("HSETNX", SKEY, code, Date.now());
+}
+
+export async function listSeen(): Promise<Record<string, number>> {
+  const flat = (await cmd<string[]>("HGETALL", SKEY)) || [];
+  const out: Record<string, number> = {};
+  for (let i = 0; i + 1 < flat.length; i += 2) out[flat[i]] = Number(flat[i + 1]);
+  return out;
 }
