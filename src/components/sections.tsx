@@ -8,6 +8,14 @@ import { Calendar, Countdown, CopyBtn, CoverArt, Crown, Lines, Rv, RsvpForm, Sil
 export type Section = { key: string; cls: string; node: ReactNode };
 export type Ctx = { guest?: string; preview: boolean; open: () => void };
 
+/** "10:00 AM – 12:00 PM WIB" menjadi ["10:00 AM", "until 12:00 PM WIB"]. */
+function span(t: string): [string, string] {
+  const parts = String(t || "").split(/[–-]/);
+  const from = parts[0].trim();
+  const to = parts.slice(1).join("-").trim();
+  return [from, to ? "until " + to : ""];
+}
+
 export function buildSections(c: Config, x: Ctx): Section[] {
   const D = dparts(c.event.date);
   const map = isHttps(c.event.mapUrl) ? c.event.mapUrl : "";
@@ -18,7 +26,7 @@ export function buildSections(c: Config, x: Ctx): Section[] {
     cls: "cover",
     node: (
       <>
-        <CoverArt photo={c.photo} label={`${c.bride.nick} dan ${c.groom.nick} berdiri di taman istana`} />
+        <CoverArt photo={c.photo} label={`${c.bride.nick} and ${c.groom.nick} standing in the palace garden`} />
         <div className="cv-in">
           <div className="cv-top">
             <p className="eyebrow">The Wedding of</p>
@@ -26,13 +34,13 @@ export function buildSections(c: Config, x: Ctx): Section[] {
               {c.bride.nick} <span className="amp">&amp;</span> {c.groom.nick}
             </h1>
             <p className="gst">
-              <span>Kepada Yth.</span>
-              <b>{x.guest || (x.preview ? "Nama Tamu" : "Bapak / Ibu / Saudara / i")}</b>
+              <span>Dear</span>
+              <b>{x.guest || (x.preview ? "Guest Name" : "Honored Guest")}</b>
             </p>
           </div>
           <div className="cv-bot">
             <button type="button" className="btn light" onClick={x.open}>
-              Buka Undangan
+              Open Invitation
             </button>
           </div>
         </div>
@@ -53,7 +61,7 @@ export function buildSections(c: Config, x: Ctx): Section[] {
           </Rv>
           <Rv i={1}>
             <p className="tx it" style={{ maxWidth: 232 }}>
-              {c.text.greet}
+              <Lines text={c.text.greet} />
             </p>
           </Rv>
           <div className="gl" />
@@ -79,7 +87,7 @@ export function buildSections(c: Config, x: Ctx): Section[] {
     node: (
       <div className="si">
         <Rv>
-          <p className="eyebrow">Ayat Suci</p>
+          <p className="eyebrow">The Holy Qur’an</p>
         </Rv>
         <Rv i={1}>
           <p className="ar" dir="rtl" lang="ar">
@@ -120,10 +128,10 @@ export function buildSections(c: Config, x: Ctx): Section[] {
     node: (
       <div className="si">
         <Rv>
-          <p className="eyebrow">Mempelai</p>
+          <p className="eyebrow">The Bride &amp; Groom</p>
         </Rv>
         <Rv i={1}>
-          <h2>Yang Berbahagia</h2>
+          <h2>The Happy Couple</h2>
         </Rv>
         <div className="pair">
           {person(c.bride, 1)}
@@ -144,10 +152,10 @@ export function buildSections(c: Config, x: Ctx): Section[] {
         <Stars n={18} seed={5} maxY={300} />
         <div className="si top2">
           <Rv>
-            <p className="eyebrow">Hitung Mundur</p>
+            <p className="eyebrow">The Countdown</p>
           </Rv>
           <Rv i={1}>
-            <h2>Menuju Hari Bahagia</h2>
+            <h2>Until Our Wedding Day</h2>
           </Rv>
           <Rv i={2}>
             <Countdown date={c.event.date} />
@@ -170,21 +178,21 @@ export function buildSections(c: Config, x: Ctx): Section[] {
           <p className="eyebrow">Save the Date</p>
         </Rv>
         <Rv i={1}>
-          <h2>Hari Bahagia Kami</h2>
+          <h2>Our Special Day</h2>
         </Rv>
         <Rv i={2} className="full">
           <Calendar date={c.event.date} />
         </Rv>
         <Rv i={3} className="cards">
           <div className="card">
-            <p className="k">Akad Nikah</p>
-            <p className="t">{c.event.akadTime.split(/[–-]/)[0].trim()}</p>
-            <p className="u">{c.event.akadTime.includes("–") || c.event.akadTime.includes("-") ? "sampai " + c.event.akadTime.split(/[–-]/).slice(1).join("-").trim() : ""}</p>
+            <p className="k">Ceremony</p>
+            <p className="t">{span(c.event.akadTime)[0]}</p>
+            <p className="u">{span(c.event.akadTime)[1]}</p>
           </div>
           <div className="card">
-            <p className="k">Resepsi</p>
-            <p className="t">{c.event.resTime.split(/[–-]/)[0].trim()}</p>
-            <p className="u">{c.event.resTime.includes("–") || c.event.resTime.includes("-") ? "sampai " + c.event.resTime.split(/[–-]/).slice(1).join("-").trim() : ""}</p>
+            <p className="k">Reception</p>
+            <p className="t">{span(c.event.resTime)[0]}</p>
+            <p className="u">{span(c.event.resTime)[1]}</p>
           </div>
         </Rv>
         <Rv i={4} className="venue">
@@ -195,11 +203,11 @@ export function buildSections(c: Config, x: Ctx): Section[] {
           <div className="actions">
             {map && (
               <a className="btn ghost sm" href={map} target="_blank" rel="noopener noreferrer">
-                Lihat Lokasi
+                View Location
               </a>
             )}
             <a className="btn ghost sm" href={calendarUrl(c)} target="_blank" rel="noopener noreferrer">
-              Simpan ke Kalender
+              Add to Calendar
             </a>
           </div>
         </Rv>
@@ -213,10 +221,10 @@ export function buildSections(c: Config, x: Ctx): Section[] {
     node: (
       <div className="si">
         <Rv>
-          <p className="eyebrow">Perjalanan</p>
+          <p className="eyebrow">The Journey</p>
         </Rv>
         <Rv i={1}>
-          <h2>Cerita Kami</h2>
+          <h2>Our Story</h2>
         </Rv>
         <Rv i={2} className="full wide">
           <ul className="tl">
@@ -239,10 +247,10 @@ export function buildSections(c: Config, x: Ctx): Section[] {
     node: (
       <div className="si">
         <Rv>
-          <p className="eyebrow">Konfirmasi</p>
+          <p className="eyebrow">RSVP</p>
         </Rv>
         <Rv i={1}>
-          <h2>Kehadiran Anda</h2>
+          <h2>Will You Join Us?</h2>
         </Rv>
         <Rv i={2} className="full">
           <RsvpForm c={c} preview={x.preview} guest={x.guest} />
@@ -257,10 +265,10 @@ export function buildSections(c: Config, x: Ctx): Section[] {
     node: (
       <div className="si">
         <Rv>
-          <p className="eyebrow">Hadiah</p>
+          <p className="eyebrow">A Gift</p>
         </Rv>
         <Rv i={1}>
-          <h2>Titipan Hati</h2>
+          <h2>A Token of Love</h2>
         </Rv>
         <Rv i={2}>
           <p className="tx note">
@@ -271,8 +279,8 @@ export function buildSections(c: Config, x: Ctx): Section[] {
           <div className="gift">
             <p className="bk">{c.gift.bank}</p>
             <p className="no">{c.gift.no}</p>
-            <p className="an">a.n. {c.gift.owner}</p>
-            <CopyBtn text={c.gift.no} label="Salin Nomor" className="btn ghost sm" />
+            <p className="an">Account name: {c.gift.owner}</p>
+            <CopyBtn text={c.gift.no} label="Copy Number" className="btn ghost sm" />
           </div>
         </Rv>
       </div>
@@ -290,10 +298,10 @@ export function buildSections(c: Config, x: Ctx): Section[] {
             <Crown />
           </Rv>
           <Rv i={1}>
-            <p className="eyebrow">Dengan Penuh Syukur</p>
+            <p className="eyebrow">With Heartfelt Gratitude</p>
           </Rv>
           <Rv i={2}>
-            <h2>Terima Kasih</h2>
+            <h2>Thank You</h2>
           </Rv>
           <div className="gl" />
           <Rv i={3}>
@@ -308,7 +316,7 @@ export function buildSections(c: Config, x: Ctx): Section[] {
             <div className="names">
               {c.bride.nick} <span className="amp">&amp;</span> {c.groom.nick}
             </div>
-            <p className="fam">Kami yang berbahagia</p>
+            <p className="fam">With love and gratitude</p>
           </Rv>
         </div>
         <Sil />

@@ -7,7 +7,7 @@ import type { Config } from "@/lib/types";
 import type { Rsvp } from "@/lib/store";
 import { putFile, textToB64, type GH } from "@/lib/github";
 
-const DRAFT_KEY = "inv-draft-v3";
+const DRAFT_KEY = "inv-draft-v4";
 const GH_KEY = "inv-gh-v1";
 
 /** Tiga gambar yang bisa diganti dari dashboard: field di config, nama dasar file di folder public, dan jenisnya. */
@@ -536,8 +536,19 @@ export default function Admin({ initial, mode, onLogout }: { initial: Config; mo
                   <input type="file" multiple hidden accept="audio/*,.mp3,.m4a,.ogg,.wav" onChange={(e) => { onSongs(e.target.files); e.target.value = ""; }} />
                 </label>
                 <p className="note2">
-                  Maksimal 25 MB per lagu. Lagu diputar berurutan dan berulang setelah tamu menekan Buka Undangan. Lagu yang dihapus dari daftar tidak lagi diputar, tapi file-nya tetap ada di folder <code>public</code> sampai Anda hapus manual.
+                  Maksimal 25 MB per lagu. Browser hanya mengizinkan suara setelah tamu menyentuh layar, jadi lagu mulai pada sentuhan pertama atau saat tombol Open Invitation ditekan. Lagu yang dihapus dari daftar tidak lagi diputar, tapi file-nya tetap ada di folder <code>public</code> sampai Anda hapus manual.
                 </p>
+                <div className="fg">
+                  <F
+                    label="Tempo lagu (BPM)"
+                    type="number"
+                    wide
+                    ph="60"
+                    value={v("settings.bpm")}
+                    onChange={(x) => set("settings.bpm", x === "" ? undefined : Math.min(220, Math.max(30, Math.round(Number(x)) || 60)))}
+                    hint="Dipakai agar auto scroll bergeser tepat pada ketukan lagu. Kosongkan bila tidak tahu, dianggap 60. Tidak berlaku untuk piano bawaan, yang sudah pas."
+                  />
+                </div>
               </div>
             </Grp>
           </>

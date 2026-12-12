@@ -180,24 +180,24 @@ export function coverSvg(p: string, photo: string, label: string): string {
 </defs>
 <rect x="${WX0}" width="${WX1 - WX0}" height="680" fill="url(#sk${p})"/>
 <g transform="translate(0 -24)">
-<circle cx="160" cy="240" r="185" fill="url(#gl${p})"/>
+<g class="ly l-glow"><circle cx="160" cy="240" r="185" fill="url(#gl${p})"/></g>
 <g class="cl" opacity=".8"><ellipse cx="62" cy="186" rx="34" ry="9" fill="#fff"/><ellipse cx="86" cy="180" rx="22" ry="8" fill="#fff"/><ellipse cx="44" cy="181" rx="18" ry="7" fill="#fff"/></g>
 <g class="cl b" opacity=".75"><ellipse cx="258" cy="214" rx="36" ry="9" fill="#fff"/><ellipse cx="240" cy="208" rx="20" ry="8" fill="#fff"/><ellipse cx="282" cy="209" rx="18" ry="7" fill="#fff"/></g>
-${wideClouds()}
-<path d="M0 330L42 282L84 318L132 270L182 318L232 276L282 316L320 290V420H0Z" fill="#bccbe6" opacity=".65"/>
+<g class="ly l-clouds">${wideClouds()}</g>
+<g class="ly l-far"><path d="M0 330L42 282L84 318L132 270L182 318L232 276L282 316L320 290V420H0Z" fill="#bccbe6" opacity=".65"/>
 <path d="M0 352L58 310L112 342L172 300L240 344L290 318L320 336V420H0Z" fill="#a9bde0" opacity=".75"/>
 <path d="${farHills(5, WX0, 0, 300, 330, 44, 420)}" fill="#bccbe6" opacity=".65"/><path d="${farHills(6, 320, WX1, 290, 300, 44, 420)}" fill="#bccbe6" opacity=".65"/>
-<path d="${farHills(7, WX0, 0, 322, 352, 40, 420)}" fill="#a9bde0" opacity=".75"/><path d="${farHills(8, 320, WX1, 336, 322, 40, 420)}" fill="#a9bde0" opacity=".75"/>
-${castle}
-<path d="M${WX0} 398L0 400Q80 391 160 398T320 394L${WX1} 396V710H${WX0}Z" fill="url(#gr${p})"/>
+<path d="${farHills(7, WX0, 0, 322, 352, 40, 420)}" fill="#a9bde0" opacity=".75"/><path d="${farHills(8, 320, WX1, 336, 322, 40, 420)}" fill="#a9bde0" opacity=".75"/></g>
+<g class="ly l-castle">${castle}</g>
+<g class="ly l-ground"><path d="M${WX0} 398L0 400Q80 391 160 398T320 394L${WX1} 396V710H${WX0}Z" fill="url(#gr${p})"/>
 <path d="M150 400H170L276 710H44Z" fill="url(#pt${p})" opacity=".95"/>
-<path d="M150 400L44 710M170 400L276 710" stroke="#c9a45c" stroke-width=".7" opacity=".6" fill="none"/>
-${bl}${wideGarden()}${topi(44)}${topi(276)}${topi(-150)}${topi(470)}${topi(-340)}${topi(660)}
+<path d="M150 400L44 710M170 400L276 710" stroke="#c9a45c" stroke-width=".7" opacity=".6" fill="none"/></g>
+<g class="ly l-garden">${bl}${wideGarden()}${topi(44)}${topi(276)}${topi(-150)}${topi(470)}${topi(-340)}${topi(660)}</g>
 </g>
-<ellipse cx="160" cy="611" rx="58" ry="6" fill="#16234f" opacity=".22"/>
-${img}
-${hd}${fl}
-${sparkles()}
+<g class="ly l-couple"><ellipse cx="160" cy="611" rx="58" ry="6" fill="#16234f" opacity=".22"/>
+${img}</g>
+<g class="ly l-hedge">${hd}${fl}</g>
+<g class="ly l-spark">${sparkles()}</g>
 </svg>`;
 }
 

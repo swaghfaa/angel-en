@@ -272,7 +272,7 @@ h2 {
   min-height: 0;
   padding: 0;
   display: block;
-  background: #cfdcf2;
+  background: #16234f;
 }
 .cv-wrap {
   position: absolute;
@@ -303,7 +303,6 @@ h2 {
   left: 0;
   right: 0;
   text-align: center;
-  animation: rise 1.4s 0.1s both ease-out;
 }
 .cv-top .eyebrow {
   color: var(--navy);
@@ -349,9 +348,9 @@ h2 {
   bottom: calc(var(--u) * 12);
   display: flex;
   justify-content: center;
-  animation: rise 1.4s 0.5s both ease-out;
 }
 .cover .btn {
+  position: relative;
   min-height: calc(var(--u) * 42);
   padding: 0 calc(var(--u) * 26);
   font-size: calc(var(--u) * 10);
@@ -400,6 +399,181 @@ h2 {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ---------- animasi pembuka sampul ----------
+   Urutannya: langit menyala dari malam, kastil naik, taman tumbuh, pasangan muncul, lalu nama "ditulis".
+   Semua dijalankan sekali. Gerakannya baru mulai setelah font siap (kelas .ready pada .lpc). */
+.lpc {
+  --ps: paused;
+}
+.lpc.ready {
+  --ps: running;
+}
+.cv {
+  transform-origin: 50% 62%;
+  animation: dawn 1.8s ease-out both, push 7s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+  animation-play-state: var(--ps), var(--ps);
+}
+.cv .ly {
+  animation: lyUp 1.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--ld, 0s);
+  animation-play-state: var(--ps);
+}
+.cv .l-glow {
+  --ld: 0.2s;
+  animation-name: lyFade;
+  animation-duration: 2.4s;
+}
+.cv .l-clouds {
+  --ld: 0.6s;
+  animation-name: lyFade;
+  animation-duration: 2.6s;
+}
+.cv .l-far {
+  --ld: 0.35s;
+  --dy: 18px;
+}
+.cv .l-castle {
+  --ld: 0.6s;
+  --dy: 34px;
+  animation-duration: 2.1s;
+}
+.cv .l-ground {
+  --ld: 0.95s;
+  --dy: 16px;
+}
+.cv .l-garden {
+  --ld: 1.25s;
+  --dy: 22px;
+}
+.cv .l-couple {
+  --ld: 1.9s;
+  --dy: 20px;
+  animation-duration: 1.9s;
+}
+.cv .l-hedge {
+  --ld: 1.5s;
+  --dy: 44px;
+}
+.cv .l-spark {
+  --ld: 3s;
+  animation-name: lyFade;
+  animation-duration: 1.6s;
+}
+.cover .eyebrow {
+  animation: track 2.4s 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-play-state: var(--ps);
+}
+.cover .names {
+  animation: write 2.3s 2.1s cubic-bezier(0.55, 0.1, 0.3, 1) both;
+  animation-play-state: var(--ps);
+  padding: 0.06em 0.12em 0.14em;
+  margin-top: calc(2px - 0.06em);
+  margin-bottom: -0.14em;
+}
+.cover .gst {
+  animation: rise 1.4s 3.5s ease-out both;
+  animation-play-state: var(--ps);
+}
+.cv-bot {
+  animation: rise 1.4s 3.9s ease-out both;
+  animation-play-state: var(--ps);
+}
+.cover .btn {
+  animation: beat 1.9s 5.4s ease-in-out infinite;
+  animation-play-state: var(--ps);
+}
+.cover .btn:hover,
+.cover .btn:focus-visible {
+  animation-play-state: paused;
+}
+.lpc.locked .sec:not(.cover) {
+  display: none;
+}
+@keyframes beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.09);
+  }
+}
+.cover .btn::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: ping 3.2s 5.4s ease-out infinite;
+  animation-play-state: var(--ps);
+}
+@keyframes dawn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes push {
+  from {
+    transform: scale(1.09);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes lyUp {
+  from {
+    opacity: 0;
+    transform: translateY(var(--dy, 20px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lyFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes track {
+  from {
+    opacity: 0;
+    letter-spacing: 0.7em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.3em;
+  }
+}
+@keyframes write {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.2;
+  }
+  12% {
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 -6% 0 -6%);
+    opacity: 1;
+  }
+}
+@keyframes ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(201, 164, 92, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 calc(var(--u) * 14) rgba(201, 164, 92, 0);
   }
 }
 
@@ -1042,8 +1216,14 @@ label.f {
   .sp,
   .st.tw,
   .mus.on i,
-  .cv-top,
-  .cv-bot {
+  .cv,
+  .cv .ly,
+  .cover .eyebrow,
+  .cover .names,
+  .cover .gst,
+  .cv-bot,
+  .cover .btn,
+  .cover .btn::after {
     animation: none;
   }
   .rv {

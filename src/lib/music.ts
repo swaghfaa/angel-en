@@ -1,6 +1,7 @@
 /**
  * Musik latar. Bila daftar lagu diisi (mis. /lagu-1.mp3 di folder public), lagu diputar berurutan dan berulang.
  * Bila kosong, piano lembut dibuat langsung di browser (tanpa file).
+ * Musik juga menjadi jam bagi auto scroll: now() memberi waktu lagu, beat panjang satu ketukan.
  */
 const BT = 1.05;
 const CH = [
@@ -32,10 +33,26 @@ export class Music {
   private bar = 0;
   private running = false;
   private audio?: HTMLAudioElement;
-
+  /** Waktu AudioContext saat bar pertama piano dimulai. Semua bar berikutnya jatuh pada kelipatan satu bar. */
+  private t0: number | null = null;
   private idx = 0;
 
-  constructor(private urls: string[]) {}
+  constructor(
+    private urls: string[],
+    private bpm = 60,
+  ) {}
+
+  /** Lama satu ketukan dalam detik. */
+  get beat(): number {
+    return this.urls.length ? 60 / Math.min(220, Math.max(30, this.bpm || 60)) : BT;
+  }
+
+  /** Waktu lagu dalam detik, atau null bila musik tidak sedang berbunyi. */
+  now(): number | null {
+    if (this.audio) return this.audio.paused ? null : this.audio.currentTime;
+    if (this.ac && this.running && this.ac.state === "running" && this.t0 !== null) return Math.max(0, this.ac.currentTime - this.t0);
+    return null;
+  }
 
   private tone(n: number, t: number, d: number, v: number, ty: OscillatorType) {
     const ac = this.ac!;
@@ -96,7 +113,8 @@ export class Music {
     }
   };
 
-  start() {
+  /** Memulai musik. Resolve true bila benar-benar berbunyi, false bila browser menolak (belum ada sentuhan). */
+  async start(): Promise<boolean> {
     try {
       if (this.urls.length) {
         if (!this.audio) {
@@ -110,9 +128,10 @@ export class Music {
           });
           this.audio = a;
         }
-        void this.audio.play().catch(() => undefined);
-        return;
+        await this.audio.play();
+        return true;
       }
+      if (this.running && this.ac?.state === "running") return true;
       if (!this.ac) {
         const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
         const ac = new AC();
@@ -137,16 +156,27 @@ export class Music {
         this.out.connect(ac.destination);
       }
       const ac = this.ac;
-      void ac.resume();
+      const resumed = ac.resume();
+      if (ac.state !== "running") await Promise.race([resumed.catch(() => undefined), new Promise((r) => setTimeout(r, 350))]);
+      if (ac.state !== "running") return false; // belum ada sentuhan: coba lagi nanti
       this.out!.gain.cancelScheduledValues(ac.currentTime);
       this.out!.gain.setTargetAtTime(0.9, ac.currentTime, 0.3);
-      this.nT = Math.max(this.nT, ac.currentTime + 0.15);
+      // bar baru selalu mulai pada kelipatan satu bar dari t0, supaya ketukan tetap searah dengan auto scroll
+      const earliest = ac.currentTime + 0.15;
+      const B = BT * 4;
+      if (this.t0 === null) {
+        this.t0 = earliest;
+        this.nT = earliest;
+      } else {
+        this.nT = Math.max(this.nT, this.t0 + Math.ceil((earliest - this.t0) / B - 1e-6) * B);
+      }
       this.running = true;
       this.pump();
       clearInterval(this.tmr);
       this.tmr = setInterval(this.pump, 400);
+      return true;
     } catch {
-      /* browser menolak audio: abaikan */
+      return false; /* browser menolak audio */
     }
   }
 

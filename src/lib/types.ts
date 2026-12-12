@@ -32,6 +32,7 @@ export type Config = {
   gift: { note: string; bank: string; no: string; owner: string };
   rsvp: { wa: string };
   /** songs kosong berarti piano buatan browser; bila ada lebih dari satu, diputar berurutan dan berulang. */
-  settings: { music: boolean; songs: Song[] };
+  /** bpm: tempo lagu (ketukan per menit) agar auto scroll mengikuti irama; kosong dianggap 60. */
+  settings: { music: boolean; songs: Song[]; bpm?: number };
   shareMsg: string;
 };

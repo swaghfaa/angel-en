@@ -93,9 +93,9 @@ export function Stars({ n, seed, maxY }: { n: number; seed: number; maxY: number
   return <div className="stars" aria-hidden dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
-const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-/** Kalender bulan acara, pekan dimulai hari Minggu. */
+/** Kalender bulan acara, pekan dimulai hari Minggu (Sunday). */
 export function Calendar({ date }: { date: string }) {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(date || "");
   const y = m ? +m[1] : 2026;
@@ -105,12 +105,12 @@ export function Calendar({ date }: { date: string }) {
   const dim = new Date(Date.UTC(y, mo, 0)).getUTCDate();
   const cells: (number | null)[] = [...Array(lead).fill(null), ...Array.from({ length: dim }, (_, k) => k + 1)];
   return (
-    <div className="cal" role="img" aria-label={`Kalender ${MONTHS[mo - 1]} ${y}, tanggal ${d}`}>
+    <div className="cal" role="img" aria-label={`Calendar for ${MONTHS[mo - 1]} ${y}, day ${d} highlighted`}>
       <h3>
         {MONTHS[mo - 1]} {y}
       </h3>
       <div className="cg">
-        {["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"].map((w) => (
+        {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((w) => (
           <i key={w}>{w}</i>
         ))}
         {cells.map((n, k) => (
@@ -134,10 +134,10 @@ export function Countdown({ date }: { date: string }) {
   const t = now === null ? 0 : Math.max(0, Math.floor((target - now) / 1000));
   const z = (n: number) => (n < 10 ? "0" + n : "" + n);
   const cells: [string, string][] = [
-    [z(Math.floor(t / 86400)), "Hari"],
-    [z(Math.floor((t % 86400) / 3600)), "Jam"],
-    [z(Math.floor((t % 3600) / 60)), "Menit"],
-    [z(t % 60), "Detik"],
+    [z(Math.floor(t / 86400)), "Days"],
+    [z(Math.floor((t % 86400) / 3600)), "Hours"],
+    [z(Math.floor((t % 3600) / 60)), "Minutes"],
+    [z(t % 60), "Seconds"],
   ];
   return (
     <div className="cd">
@@ -151,10 +151,10 @@ export function Countdown({ date }: { date: string }) {
   );
 }
 
-export function CopyBtn({ text, label = "Salin", className = "btn ghost sm" }: { text: string; label?: string; className?: string }) {
+export function CopyBtn({ text, label = "Copy", className = "btn ghost sm" }: { text: string; label?: string; className?: string }) {
   const [s, setS] = useState(label);
   const done = (ok: boolean) => {
-    setS(ok ? "Tersalin" : "Salin manual");
+    setS(ok ? "Copied" : "Copy manually");
     setTimeout(() => setS(label), 1600);
   };
   const fallback = () => {
@@ -200,16 +200,17 @@ export function RsvpForm({ c, preview, guest }: { c: Config; preview: boolean; g
   const [st, setSt] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [note, setNote] = useState("");
   const num = waNumber(c.rsvp.wa);
+  const attEn = att === "Hadir" ? "Attending" : "Unable to attend";
   const text =
-    `Assalamu’alaikum. Saya ${name.trim() || "[nama]"} mengonfirmasi: ${att} (${n} orang) untuk pernikahan ${c.bride.nick} & ${c.groom.nick}.` +
-    (msg.trim() ? `\n\nUcapan & doa:\n${msg.trim()}` : "");
+    `Hello, this is ${name.trim() || "[name]"}. I’m confirming my RSVP: ${attEn} (${n} ${n === 1 ? "guest" : "guests"}) for the wedding of ${c.bride.nick} & ${c.groom.nick}.` +
+    (msg.trim() ? `\n\nWishes & prayers:\n${msg.trim()}` : "");
   const waHref = num ? `https://wa.me/${num}?text=${encodeURIComponent(text)}` : "";
   const ok = !!name.trim() && st !== "sending";
 
   const submit = async () => {
     if (!ok) return;
     if (preview) {
-      setNote("Ini pratinjau. Konfirmasi tidak dikirim.");
+      setNote("This is a preview. Your RSVP was not sent.");
       return;
     }
     setSt("sending");
@@ -228,24 +229,24 @@ export function RsvpForm({ c, preview, guest }: { c: Config; preview: boolean; g
       if (r.status === 503 && waHref) {
         window.open(waHref, "_blank", "noopener,noreferrer");
         setSt("idle");
-        setNote("Pesan dibuka di WhatsApp, tinggal dikirim.");
+        setNote("Your message opened in WhatsApp. Just press send.");
         return;
       }
       setSt("error");
-      setNote(r.status === 429 ? "Terlalu banyak percobaan. Coba lagi beberapa menit lagi." : "Konfirmasi belum terkirim. Coba lagi sebentar lagi.");
+      setNote(r.status === 429 ? "Too many attempts. Please try again in a few minutes." : "Your RSVP could not be sent. Please try again shortly.");
     } catch {
       setSt("error");
-      setNote("Koneksi bermasalah. Coba lagi sebentar lagi.");
+      setNote("Connection problem. Please try again shortly.");
     }
   };
 
   if (st === "done")
     return (
       <div className="rsvp done" role="status">
-        <p className="tx it">Terima kasih, {name.trim()}. Konfirmasi Anda sudah kami terima.</p>
+        <p className="tx it">Thank you, {name.trim()}. We have received your RSVP.</p>
         {waHref && (
           <a className="btn ghost sm" style={{ alignSelf: "center" }} href={waHref} target="_blank" rel="noopener noreferrer">
-            Kabari juga lewat WhatsApp
+            Also send us a note on WhatsApp
           </a>
         )}
       </div>
@@ -260,37 +261,37 @@ export function RsvpForm({ c, preview, guest }: { c: Config; preview: boolean; g
       }}
     >
       <label className="f" htmlFor={`nm${uid}`}>
-        Nama
-        <input id={`nm${uid}`} type="text" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} placeholder="Nama lengkap" autoComplete="off" />
+        Name
+        <input id={`nm${uid}`} type="text" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} placeholder="Your full name" autoComplete="off" />
       </label>
       <label className="f" htmlFor={`jm${uid}`}>
-        Jumlah tamu
+        Number of guests
         <select id={`jm${uid}`} value={n} onChange={(e) => setN(+e.target.value)}>
           {Array.from({ length: 10 }, (_, k) => (
             <option key={k} value={k + 1}>
-              {k + 1} orang
+              {k + 1} {k === 0 ? "guest" : "guests"}
             </option>
           ))}
         </select>
       </label>
-      <div className="seg" role="radiogroup" aria-label="Kehadiran">
+      <div className="seg" role="radiogroup" aria-label="Attendance">
         {(["Hadir", "Berhalangan hadir"] as const).map((v, k) => (
           <div key={v}>
             <input type="radio" name={`hd${uid}`} id={`h${k}${uid}`} checked={att === v} onChange={() => setAtt(v)} />
-            <label htmlFor={`h${k}${uid}`}>{k === 0 ? "Hadir" : "Berhalangan"}</label>
+            <label htmlFor={`h${k}${uid}`}>{k === 0 ? "Attending" : "Can’t attend"}</label>
           </div>
         ))}
       </div>
       <label className="f" htmlFor={`ws${uid}`}>
-        Ucapan &amp; doa
-        <textarea id={`ws${uid}`} value={msg} maxLength={600} onChange={(e) => setMsg(e.target.value)} placeholder="Tulis ucapan untuk kedua mempelai" />
+        Wishes &amp; prayers
+        <textarea id={`ws${uid}`} value={msg} maxLength={600} onChange={(e) => setMsg(e.target.value)} placeholder="Write a message for the couple" />
       </label>
       <input className="trap" type="text" tabIndex={-1} autoComplete="off" aria-hidden value={trap} onChange={(e) => setTrap(e.target.value)} />
       <button type="submit" className="btn" style={{ alignSelf: "center", marginTop: 4 }} aria-disabled={!ok} disabled={st === "sending"}>
-        {st === "sending" ? "Mengirim…" : "Kirim Konfirmasi"}
+        {st === "sending" ? "Sending…" : "Send RSVP"}
       </button>
       <p className="hint" role="status" style={st === "error" ? { color: "#9b2c1f" } : undefined}>
-        {note || (!name.trim() ? "Isi nama untuk melanjutkan." : "")}
+        {note || (!name.trim() ? "Please enter your name to continue." : "")}
       </p>
     </form>
   );
