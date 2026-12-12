@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "Undangan Pernikahan Elsa & Angga",
+    "description": "Dengan penuh syukur, kami mengundang Anda ke hari pernikahan Elsa & Angga, 27 Desember 2026."
+  },
+  "photo": "/pasangan.webp",
+  "bride": {
+    "name": "Elsa Fadilah",
+    "nick": "Elsa",
+    "parents": "Putri ketiga dari\nBpk. Saikhu & Ibu Nurhayati (Almh)",
+    "photo": "/foto-elsa.jpg"
+  },
+  "groom": {
+    "name": "Angga Saputra",
+    "nick": "Angga",
+    "parents": "Putra kedua dari\nBpk. Jaka Sutanji & Ibu Cucu Sumiati",
+    "photo": "/foto-angga.jpg"
+  },
+  "event": {
+    "date": "2026-12-27T10:00",
+    "akadTime": "10.00 – 12.00 WIB",
+    "resTime": "13.00 – 17.00 WIB",
+    "venue": "Kediaman Mempelai Wanita",
+    "address": "Buah Laler, RT/RW 02/03, Kel. Taktakan, Kec. Taktakan, Kota Serang, Banten",
+    "mapUrl": ""
+  },
+  "text": {
+    "greet": "Assalamu’alaikum Warahmatullahi Wabarakatuh",
+    "open": "Maha Suci Allah SWT yang telah menciptakan makhluk-Nya berpasang-pasangan. Dengan memohon ridho-Nya, kami bermaksud membentuk keluarga sakinah, mawaddah, warahmah.",
+    "arabic": "وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً",
+    "verse": "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.",
+    "verseSrc": "QS. Ar-Rum · 21",
+    "closing": "Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.",
+    "thanks": "Atas kehadiran, doa, dan kebahagiaan yang Anda bagi bersama kami. Kehadiran Anda menyempurnakan hari yang kami nantikan."
+  },
+  "story": [
+    {
+      "year": "Awal Cerita",
+      "title": "Pertemuan",
+      "tx": "Dua langkah yang kebetulan searah."
+    },
+    {
+      "year": "Sebuah Janji",
+      "title": "Janji",
+      "tx": "Kami memilih untuk saling menjaga."
+    },
+    {
+      "year": "27 Desember 2026",
+      "title": "Pernikahan",
+      "tx": "Hari ketika semuanya menjadi utuh."
+    }
+  ],
+  "gift": {
+    "note": "Doa dan kehadiran Anda adalah hadiah terindah bagi kami. Bila berkenan berbagi tanda kasih, dapat disalurkan melalui:",
+    "bank": "[Nama Bank]",
+    "no": "[Nomor Rekening]",
+    "owner": "[Nama Pemilik]"
+  },
+  "rsvp": {
+    "wa": ""
+  },
+  "settings": {
+    "music": true,
+    "songs": []
+  },
+  "shareMsg": "Assalamu’alaikum {nama},\n\nDengan penuh rasa syukur, kami mengundang Anda ke pernikahan kami. Buka undangan di sini:\n{link}\n\nTerima kasih atas doa dan restunya."
+}
