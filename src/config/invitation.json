@@ -22,7 +22,7 @@
     "resTime": "1:00 PM – 5:00 PM WIB",
     "venue": "The Bride’s Residence",
     "address": "Buah Laler, RT/RW 02/03, Kel. Taktakan, Kec. Taktakan, Kota Serang, Banten",
-    "mapUrl": ""
+    "mapUrl": "https://maps.app.goo.gl/qa5xygXN2sibQ8hq9"
   },
   "text": {
     "greet": "Assalamu’alaikum Warahmatullahi Wabarakatuh\nPeace be upon you, with the mercy and blessings of Allah.",
@@ -57,12 +57,17 @@
     "owner": "Angga Saputra"
   },
   "rsvp": {
-    "wa": ""
+    "wa": "6287741001100"
   },
   "settings": {
     "music": true,
-    "songs": [],
-    "bpm": 60
+    "songs": [
+      {
+        "url": "/lagu-1.mp3",
+        "title": "Himawari No Yakusoku - Kento Ohgiya"
+      }
+    ],
+    "bpm": 78
   },
   "shareMsg": "Dear {nama},\n\nWith hearts full of gratitude, we warmly invite you to our wedding. You can open your invitation here:\n{link}\n\nYour presence and prayers would mean the world to us."
 }
