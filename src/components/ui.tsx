@@ -151,10 +151,10 @@ export function Countdown({ date }: { date: string }) {
   );
 }
 
-export function CopyBtn({ text, label = "Copy", className = "btn ghost sm" }: { text: string; label?: string; className?: string }) {
+export function CopyBtn({ text, label = "Copy", doneLabel = "Copied", className = "btn ghost sm" }: { text: string; label?: string; doneLabel?: string; className?: string }) {
   const [s, setS] = useState(label);
   const done = (ok: boolean) => {
-    setS(ok ? "Copied" : "Copy manually");
+    setS(ok ? doneLabel : "Copy manually");
     setTimeout(() => setS(label), 1600);
   };
   const fallback = () => {

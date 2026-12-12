@@ -1464,7 +1464,7 @@ label.f {
 }
 .gr {
   display: grid;
-  grid-template-columns: minmax(80px, 0.8fr) minmax(0, 1.6fr) auto auto auto;
+  grid-template-columns: minmax(80px, 1fr) auto auto auto auto;
   gap: 8px;
   align-items: center;
   padding: 8px 10px;
@@ -1482,6 +1482,8 @@ label.f {
   color: var(--mute);
 }
 .gr input {
+  grid-column: 1 / -1;
+  order: 9;
   width: 100%;
   padding: 7px 9px;
   border: 1px solid #e4dfd0;
@@ -1797,4 +1799,10 @@ label.f {
   font-size: 19px;
   line-height: 1.5;
   color: #dbe4f6;
+}
+
+.gr .abtn.pri {
+  background: var(--navy);
+  color: var(--ivory);
+  border-color: var(--navy);
 }

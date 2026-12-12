@@ -364,7 +364,7 @@ function GuestPanel({ base, setBase, shareMsg, setShareMsg, onAuthLost }: { base
       <Grp title="Bagikan ke tamu" slide={0}>
         <ol className="steps">
           <li>Tulis nama tamu, satu per baris, lalu klik Tambah tamu. Daftarnya tersimpan di server.</li>
-          <li>Setiap tamu mendapat link pribadi. Namanya tampil di sampul, dan konfirmasinya tercatat atas namanya.</li>
+          <li>Setiap tamu mendapat link pribadi. Namanya tampil di sampul, dan konfirmasinya tercatat atas namanya. Tombol Salin pesan menyalin kalimat pengantar lengkap dengan nama dan link tamu itu, tinggal ditempel ke chat.</li>
           <li>Link tanpa kode, atau dengan kode yang tidak terdaftar, menampilkan Not Found. Menghapus tamu langsung mematikan linknya.</li>
         </ol>
       </Grp>
@@ -414,7 +414,8 @@ function GuestPanel({ base, setBase, shareMsg, setShareMsg, onAuthLost }: { base
                 </small>
               </b>
               <input readOnly value={linkFor(g)} aria-label={`Link untuk ${g.name}`} />
-              <CopyBtn text={linkFor(g)} className="abtn dk" />
+              <CopyBtn text={msgFor(g)} label="Salin pesan" doneLabel="Tersalin" className="abtn dk pri" />
+              <CopyBtn text={linkFor(g)} label="Salin link" doneLabel="Tersalin" className="abtn dk" />
               <a className="abtn dk" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${encodeURIComponent(msgFor(g))}`}>
                 WhatsApp
               </a>

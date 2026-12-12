@@ -73,7 +73,7 @@ Di dashboard, tab Mempelai & foto, ketiga gambar pertama bisa diganti. Gambar sa
 
 ## Membagikan ke tamu
 
-Di dashboard, tab Tamu & bagikan: tulis nama tamu satu per baris lalu klik Tambah tamu. Daftar tamu disimpan di Upstash, jadi tidak hilang saat halaman dimuat ulang. Setiap tamu mendapat link pribadi dengan kode acak, misalnya `https://situs-anda.vercel.app/?to=k7m2xq9p4d`. Nama tamu tampil di sampul, dan konfirmasinya tercatat atas namanya. Tersedia tombol Salin, WhatsApp, dan Hapus.
+Di dashboard, tab Tamu & bagikan: tulis nama tamu satu per baris lalu klik Tambah tamu. Daftar tamu disimpan di Upstash, jadi tidak hilang saat halaman dimuat ulang. Setiap tamu mendapat link pribadi dengan kode acak, misalnya `https://situs-anda.vercel.app/?to=k7m2xq9p4d`. Nama tamu tampil di sampul, dan konfirmasinya tercatat atas namanya. Tersedia tombol Salin pesan (kalimat pengantar lengkap dengan nama dan link tamu, tinggal ditempel ke chat), Salin link, WhatsApp, dan Hapus. Kalimat pengantarnya bisa diubah di kolom Pesan pengantar; `{nama}` dan `{link}` diganti otomatis.
 
 **Hanya tamu terdaftar yang bisa membuka undangan.** Alamat situs tanpa kode, atau dengan kode yang tidak terdaftar (termasuk `?to=Nama`), menampilkan halaman Not Found, dan isi undangan tidak dikirim ke browser. Menghapus tamu langsung mematikan linknya. Dashboard juga menunjukkan siapa yang sudah membuka dan siapa yang sudah konfirmasi. Mengirim konfirmasi juga butuh kode tamu yang valid.
 

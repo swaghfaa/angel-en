@@ -22,7 +22,7 @@
     "resTime": "1:00 PM – 5:00 PM WIB",
     "venue": "The Bride’s Residence",
     "address": "Buah Laler, RT/RW 02/03, Kel. Taktakan, Kec. Taktakan, Kota Serang, Banten",
-    "mapUrl": "https://maps.app.goo.gl/qa5xygXN2sibQ8hq9"
+    "mapUrl": ""
   },
   "text": {
     "greet": "Assalamu’alaikum Warahmatullahi Wabarakatuh\nPeace be upon you, with the mercy and blessings of Allah.",
@@ -52,22 +52,17 @@
   ],
   "gift": {
     "note": "Your presence and prayers are the most precious gift we could ask for. If you would like to share a token of love, you may send it through:",
-    "bank": "Mandiri",
-    "no": "1630014241387",
-    "owner": "Elsa Fadilah"
+    "bank": "BCA Digital",
+    "no": "0000000088264",
+    "owner": "Angga Saputra"
   },
   "rsvp": {
-    "wa": "6287741001100"
+    "wa": ""
   },
   "settings": {
     "music": true,
-    "songs": [
-      {
-        "url": "/lagu-1.mp3",
-        "title": "Himawari No Yakusoku - Kento Ohgiya"
-      }
-    ],
-    "bpm": 78
+    "songs": [],
+    "bpm": 60
   },
-  "shareMsg": "Dear {nama},\n\nWith hearts full of gratitude, we warmly invite you to our wedding. You can open your invitation here:\n{link}\n\nYour presence and prayers would mean the world to us."
+  "shareMsg": "Assalamu’alaikum Wr. Wb.\n\nKepada Yth. {nama},\n\nDengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan berbagi kebahagiaan di hari pernikahan kami, Elsa & Angga, pada Minggu, 27 Desember 2026.\n\nDengan penuh kebahagiaan, kami titipkan undangan kami dalam tautan berikut. Di sana Bapak/Ibu/Saudara/i dapat melihat rangkaian acara dan mengabari kehadiran:\n{link}\n\nKehadiran dan doa restu dari Bapak/Ibu/Saudara/i akan menjadi kebahagiaan yang tak ternilai bagi kami. Mohon maaf bila undangan ini kami sampaikan melalui pesan singkat.\n\nWassalamu’alaikum Wr. Wb.\n\nSalam hangat,\nElsa & Angga beserta keluarga"
 }
