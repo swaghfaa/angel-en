@@ -22,7 +22,7 @@
     "resTime": "13.00 – 17.00 WIB",
     "venue": "Kediaman Mempelai Wanita",
     "address": "Buah Laler, RT/RW 02/03, Kel. Taktakan, Kec. Taktakan, Kota Serang, Banten",
-    "mapUrl": ""
+    "mapUrl": "https://maps.app.goo.gl/UGSUspAdQhPmNi1q7"
   },
   "text": {
     "greet": "Assalamu’alaikum Warahmatullahi Wabarakatuh",
@@ -35,33 +35,38 @@
   },
   "story": [
     {
-      "year": "Awal Cerita",
-      "title": "Pertemuan",
-      "tx": "Dua langkah yang kebetulan searah."
+      "year": "4 October 2017",
+      "title": "Dating",
+      "tx": "Steps connected by an art event."
     },
     {
-      "year": "Sebuah Janji",
-      "title": "Janji",
-      "tx": "Kami memilih untuk saling menjaga."
+      "year": "31 May 2026",
+      "title": "Engagement",
+      "tx": "We chose to take the next step together."
     },
     {
-      "year": "27 Desember 2026",
-      "title": "Pernikahan",
-      "tx": "Hari ketika semuanya menjadi utuh."
+      "year": "27 December 2026",
+      "title": "Wedding",
+      "tx": "The day everything becomes whole."
     }
   ],
   "gift": {
-    "note": "Doa dan kehadiran Anda adalah hadiah terindah bagi kami. Bila berkenan berbagi tanda kasih, dapat disalurkan melalui:",
-    "bank": "[Nama Bank]",
-    "no": "[Nomor Rekening]",
-    "owner": "[Nama Pemilik]"
+    "note": "Your presence and prayers are the most precious gift we could ask for. If you would like to share a token of love, you may send it through:",
+    "bank": "BCA Digital",
+    "no": "000000088264",
+    "owner": "Angga Saputra"
   },
   "rsvp": {
-    "wa": ""
+    "wa": "6287741001100"
   },
   "settings": {
     "music": true,
-    "songs": []
+    "songs": [
+      {
+        "url": "/lagu-1.mp3",
+        "title": "Himawari No Yakusoku - Kento Ohgiya"
+      }
+    ]
   },
   "shareMsg": "Assalamu’alaikum {nama},\n\nDengan penuh rasa syukur, kami mengundang Anda ke pernikahan kami. Buka undangan di sini:\n{link}\n\nTerima kasih atas doa dan restunya."
 }
